@@ -1,0 +1,102 @@
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.amountBox {
+  background: linear-gradient(
+    160deg,
+    rgba(167, 139, 250, 0.16),
+    rgba(255, 255, 255, 0.03)
+  );
+  border: 1px solid var(--daily-glass-border);
+  border-radius: 22px;
+  padding: 18px 12px 10px;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.amountInput {
+  font-size: 2.35rem !important;
+  font-weight: 720 !important;
+  text-align: center;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.presets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.preset {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--daily-glass-border);
+  background: var(--daily-glass-bg);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--daily-text-secondary);
+  box-shadow: var(--daily-glass-inset);
+}
+
+.presetActive {
+  background: linear-gradient(
+    135deg,
+    rgba(167, 139, 250, 0.3),
+    rgba(120, 184, 255, 0.12)
+  );
+  color: var(--daily-accent);
+  border-color: color-mix(in srgb, var(--daily-accent) 45%, transparent);
+  box-shadow: 0 0 18px rgba(167, 139, 250, 0.25);
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--daily-glass-border);
+  background: var(--daily-glass-bg);
+  font-size: 14px;
+  font-weight: 550;
+  box-shadow: var(--daily-glass-inset);
+}
+
+.radioActive {
+  border-color: color-mix(in srgb, var(--daily-accent) 45%, transparent);
+  background: linear-gradient(
+    135deg,
+    rgba(167, 139, 250, 0.2),
+    rgba(255, 255, 255, 0.04)
+  );
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--daily-text-tertiary);
+}
+
+.radioActive .dot {
+  border-color: var(--daily-accent);
+  box-shadow: inset 0 0 0 3px var(--daily-accent);
+}
+
+.field {
+  background: var(--daily-input-bg) !important;
+  border: 1px solid var(--daily-glass-border) !important;
+  border-radius: 14px !important;
+}
+
+.cta {
+  background: linear-gradient(135deg, #b79cff, #7c5cf0 55%, #5b8dff) !important;
+  border: none !important;
+  box-shadow: 0 10px 28px rgba(124, 92, 240, 0.4);
+  font-weight: 700 !important;
+}

@@ -1,0 +1,19 @@
+.money {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.emphasize {
+  font-size: clamp(2.4rem, 8vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--daily-text);
+}
+
+.money[data-signed][data-type='expense'] {
+  color: var(--daily-text);
+}
+
+.money[data-signed][data-type='income'] {
+  color: var(--daily-success);
+}

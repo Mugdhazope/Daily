@@ -1,0 +1,32 @@
+.title {
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-top: 4px;
+}
+
+.subtitle {
+  color: var(--daily-text-secondary);
+  font-size: 14px;
+  margin-top: 6px;
+  line-height: 1.45;
+  max-width: 52ch;
+}
+
+.back {
+  color: var(--daily-accent);
+  font-weight: 500;
+}
+
+.card {
+  background: var(--daily-surface);
+  border: 1px solid var(--daily-border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.cardTitle {
+  font-size: 13px;
+  font-weight: 560;
+  margin-bottom: 8px;
+}

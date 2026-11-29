@@ -1,0 +1,31 @@
+.title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  color: var(--daily-text-secondary);
+  font-size: 14px;
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.wallet {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--daily-accent) 18%, var(--daily-surface)),
+    var(--daily-surface)
+  );
+}
+
+.bankName {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.link {
+  color: var(--daily-accent);
+  font-weight: 600;
+}

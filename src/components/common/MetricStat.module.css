@@ -1,0 +1,11 @@
+.root {
+  min-width: 0;
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--daily-text-secondary);
+  font-weight: 500;
+}

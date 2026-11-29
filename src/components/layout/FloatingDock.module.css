@@ -1,0 +1,60 @@
+.dock {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(12px + var(--safe-bottom));
+  z-index: 100;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  width: min(400px, calc(100% - 24px));
+  padding: 8px 6px;
+  border-radius: 28px;
+  background: var(--daily-dock-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--daily-glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 18px;
+  color: var(--daily-text-secondary);
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.iconWrap {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 28px;
+  border-radius: 12px;
+}
+
+.active {
+  color: var(--daily-accent);
+}
+
+.active .iconWrap {
+  background: var(--daily-accent-soft);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--daily-accent) 45%, transparent);
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 62em) {
+  .dock {
+    display: none;
+  }
+}

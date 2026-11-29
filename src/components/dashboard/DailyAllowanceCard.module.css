@@ -1,0 +1,31 @@
+.card {
+  background: var(--daily-surface);
+  border: 1px solid var(--daily-border);
+  border-radius: 16px;
+  padding: 20px 18px 18px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--daily-text-secondary);
+  font-weight: 560;
+  margin-bottom: 8px;
+}
+
+.negative {
+  color: var(--daily-danger) !important;
+}
+
+.statLabel {
+  font-size: 11px;
+  color: var(--daily-text-secondary);
+}
+
+.message {
+  margin-top: 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--daily-text-secondary);
+}

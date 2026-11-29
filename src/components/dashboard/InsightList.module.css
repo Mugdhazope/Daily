@@ -1,0 +1,27 @@
+.card {
+  background: var(--daily-surface);
+  border: 1px solid var(--daily-border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 560;
+  margin-bottom: 12px;
+}
+
+.item {
+  padding: 12px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--daily-border) 35%, transparent);
+  border-left: 3px solid var(--daily-accent);
+}
+
+.item[data-tone='positive'] {
+  border-left-color: var(--daily-success);
+}
+
+.item[data-tone='warning'] {
+  border-left-color: var(--daily-warning);
+}

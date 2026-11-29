@@ -1,0 +1,45 @@
+.title {
+  font-size: 1.75rem;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  color: var(--daily-text-secondary);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.section {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--daily-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-left: 4px;
+}
+
+.listCard {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+.linkRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--daily-border);
+}
+
+.linkRow:last-child {
+  border-bottom: none;
+}
+
+.input {
+  background: var(--daily-input-bg) !important;
+  border: 1px solid var(--daily-glass-border) !important;
+  border-radius: 14px !important;
+}

@@ -1,0 +1,52 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 28px 20px 22px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(160deg, rgba(120, 80, 200, 0.35), rgba(40, 60, 120, 0.15) 45%, rgba(20, 30, 50, 0.5)),
+    radial-gradient(ellipse at 70% 20%, rgba(255, 160, 80, 0.25), transparent 50%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 16px 40px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.heroGlow {
+  position: absolute;
+  inset: auto -20% -40% -20%;
+  height: 70%;
+  background: radial-gradient(ellipse, rgba(167, 139, 250, 0.25), transparent 65%);
+  pointer-events: none;
+}
+
+.heroTitle {
+  font-size: 1.35rem;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  position: relative;
+}
+
+.bigAmount {
+  font-size: 2rem;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+}
+
+.input {
+  background: var(--daily-input-bg) !important;
+  border: 1px solid var(--daily-glass-border) !important;
+  border-radius: 14px !important;
+}
+
+.cta {
+  background: linear-gradient(135deg, #b79cff, #7c5cf0 55%, #5b8dff) !important;
+  border: none !important;
+  box-shadow: 0 10px 28px rgba(124, 92, 240, 0.4);
+  font-weight: 700 !important;
+}

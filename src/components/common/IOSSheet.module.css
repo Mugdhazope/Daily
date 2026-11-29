@@ -1,0 +1,27 @@
+.drawer,
+.modal {
+  background: linear-gradient(180deg, #1a1d2e 0%, #12141f 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.45);
+}
+
+.drawer {
+  border-radius: 28px 28px 0 0 !important;
+}
+
+.header {
+  background: transparent;
+}
+
+.title {
+  font-weight: 720;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+[data-mantine-color-scheme='light'] .drawer,
+[data-mantine-color-scheme='light'] .modal {
+  background: linear-gradient(180deg, #ffffff 0%, #f7f8fc 100%) !important;
+  border: 1px solid rgba(99, 91, 255, 0.12);
+  box-shadow: 0 -12px 40px rgba(40, 35, 90, 0.12);
+}

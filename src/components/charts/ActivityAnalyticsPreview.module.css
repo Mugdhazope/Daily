@@ -1,0 +1,68 @@
+.root {
+  margin-bottom: 4px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--daily-text-secondary);
+  margin-bottom: 8px;
+}
+
+.chart {
+  margin: 0 -4px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.donut {
+  min-height: 140px;
+}
+
+.metrics {
+  min-width: 0;
+}
+
+.metric {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--daily-border);
+}
+
+.chip {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--daily-border);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot[data-tone='violet'] {
+  background: var(--daily-accent);
+  box-shadow: 0 0 8px var(--daily-accent);
+}
+
+.dot[data-tone='mint'] {
+  background: var(--daily-mint);
+  box-shadow: 0 0 8px var(--daily-mint);
+}
+
+[data-mantine-color-scheme='light'] .metric,
+[data-mantine-color-scheme='light'] .chip {
+  background: rgba(99, 91, 255, 0.04);
+}

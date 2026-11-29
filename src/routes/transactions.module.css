@@ -1,0 +1,50 @@
+.title {
+  font-size: 1.75rem;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+}
+
+.search {
+  background: var(--daily-input-bg) !important;
+  border: 1px solid var(--daily-glass-border) !important;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chip {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--daily-glass-border);
+  background: var(--daily-glass-bg);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--daily-text-secondary);
+  box-shadow: var(--daily-glass-inset);
+}
+
+.chipActive {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--daily-accent) 28%, transparent),
+    color-mix(in srgb, var(--daily-accent-2) 12%, transparent)
+  );
+  color: var(--daily-accent);
+  border-color: color-mix(in srgb, var(--daily-accent) 45%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--daily-accent) 25%, transparent);
+}
+
+.dayLabel {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--daily-text-secondary);
+  font-weight: 700;
+}

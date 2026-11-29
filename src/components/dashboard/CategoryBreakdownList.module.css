@@ -1,0 +1,13 @@
+.card {
+  background: var(--daily-surface);
+  border: 1px solid var(--daily-border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 560;
+  margin-bottom: 12px;
+  color: var(--daily-text);
+}

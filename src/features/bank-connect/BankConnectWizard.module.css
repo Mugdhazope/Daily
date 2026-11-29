@@ -1,0 +1,6 @@
+.box {
+  background: color-mix(in srgb, var(--daily-border) 40%, transparent);
+  border: 1px solid var(--daily-border);
+  border-radius: 12px;
+  padding: 14px;
+}

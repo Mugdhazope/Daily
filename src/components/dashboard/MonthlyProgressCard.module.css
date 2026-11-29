@@ -1,0 +1,47 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--daily-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.pct {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--daily-accent);
+}
+
+.values {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.values span {
+  color: var(--daily-text-secondary);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--daily-ring-track);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c4b5fd, #a78bfa 35%, #78b8ff 70%, #55dda0);
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.35);
+}

@@ -1,0 +1,125 @@
+:root {
+  /* Light — warm off-white with lavender ambient */
+  --daily-bg: #f7f8fc;
+  --daily-bg-elevated: #ffffff;
+  --daily-surface: rgba(255, 255, 255, 0.78);
+  --daily-surface-solid: #ffffff;
+  --daily-elevated: #ffffff;
+  --daily-text: #1a1b22;
+  --daily-text-secondary: #6b7285;
+  --daily-text-tertiary: #9aa0b2;
+  --daily-border: rgba(99, 91, 255, 0.1);
+  --daily-border-strong: rgba(99, 91, 255, 0.18);
+  --daily-accent: #635bff;
+  --daily-accent-soft: rgba(99, 91, 255, 0.12);
+  --daily-accent-2: #5b9dff;
+  --daily-success: #2fbf71;
+  --daily-success-soft: rgba(47, 191, 113, 0.14);
+  --daily-mint: #2fbf71;
+  --daily-warning: #e8a317;
+  --daily-danger: #ff453a;
+  --daily-glass-blur: 20px;
+  --daily-glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72));
+  --daily-glass-border: rgba(99, 91, 255, 0.12);
+  --daily-glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --daily-glass-shadow: 0 10px 28px rgba(40, 35, 90, 0.08), 0 2px 8px rgba(40, 35, 90, 0.04);
+  --daily-glass-elevated-shadow: 0 16px 40px rgba(40, 35, 90, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --daily-shadow: 0 12px 36px rgba(40, 35, 90, 0.1);
+  --daily-shadow-soft: 0 4px 16px rgba(40, 35, 90, 0.06);
+  --daily-ring-track: rgba(99, 91, 255, 0.1);
+  --daily-ring-glow: drop-shadow(0 0 28px rgba(99, 91, 255, 0.28));
+  --daily-dock-bg: rgba(255, 255, 255, 0.78);
+  --daily-input-bg: rgba(99, 91, 255, 0.04);
+  --daily-content-max: 440px;
+  --daily-nav-height: 72px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --font-apple: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    system-ui, sans-serif;
+  --daily-atmosphere:
+    radial-gradient(ellipse at 18% 0%, rgba(120, 95, 220, 0.12), transparent 48%),
+    radial-gradient(ellipse at 100% 40%, rgba(90, 140, 230, 0.08), transparent 42%),
+    linear-gradient(180deg, #f7f8fc 0%, #f2f3fa 100%);
+}
+
+[data-mantine-color-scheme='dark'] {
+  --daily-bg: #090b14;
+  --daily-bg-elevated: #12131f;
+  --daily-surface: rgba(255, 255, 255, 0.06);
+  --daily-surface-solid: #141625;
+  --daily-elevated: #1a1d2e;
+  --daily-text: #f5f6fa;
+  --daily-text-secondary: #9aa3b8;
+  --daily-text-tertiary: #6d758a;
+  --daily-border: rgba(255, 255, 255, 0.13);
+  --daily-border-strong: rgba(255, 255, 255, 0.2);
+  --daily-accent: #a78bfa;
+  --daily-accent-soft: rgba(167, 139, 250, 0.2);
+  --daily-accent-2: #78b8ff;
+  --daily-success: #55dda0;
+  --daily-success-soft: rgba(85, 221, 160, 0.16);
+  --daily-mint: #55dda0;
+  --daily-warning: #f5a524;
+  --daily-danger: #ff6b6b;
+  --daily-glass-blur: 24px;
+  --daily-glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+  --daily-glass-border: rgba(255, 255, 255, 0.13);
+  --daily-glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --daily-glass-shadow: 0 12px 35px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --daily-glass-elevated-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(167, 139, 250, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --daily-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  --daily-shadow-soft: 0 6px 24px rgba(0, 0, 0, 0.32);
+  --daily-ring-track: rgba(255, 255, 255, 0.08);
+  --daily-ring-glow: drop-shadow(0 0 36px rgba(167, 139, 250, 0.45));
+  --daily-dock-bg: rgba(16, 18, 30, 0.72);
+  --daily-input-bg: rgba(0, 0, 0, 0.28);
+  --daily-atmosphere:
+    radial-gradient(ellipse at 20% 0%, rgba(110, 75, 190, 0.22), transparent 45%),
+    radial-gradient(ellipse at 100% 50%, rgba(55, 100, 180, 0.12), transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(85, 221, 160, 0.04), transparent 35%),
+    linear-gradient(160deg, #151525, #090b14 75%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--daily-atmosphere);
+  background-attachment: fixed;
+  color: var(--daily-text);
+  font-family: var(--font-apple);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

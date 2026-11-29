@@ -1,0 +1,83 @@
+.tile {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 8px 20px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.md {
+  width: 40px;
+  height: 40px;
+}
+
+.lg {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+}
+
+.violet {
+  color: #c4b5fd;
+  background: linear-gradient(145deg, rgba(167, 139, 250, 0.45), rgba(99, 70, 200, 0.2));
+  border-color: rgba(167, 139, 250, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 24px rgba(167, 139, 250, 0.28);
+}
+
+.blue {
+  color: #93c5fd;
+  background: linear-gradient(145deg, rgba(120, 184, 255, 0.42), rgba(55, 100, 200, 0.18));
+  border-color: rgba(120, 184, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 24px rgba(120, 184, 255, 0.25);
+}
+
+.amber {
+  color: #fcd34d;
+  background: linear-gradient(145deg, rgba(245, 165, 36, 0.4), rgba(180, 100, 20, 0.18));
+  border-color: rgba(245, 165, 36, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 24px rgba(245, 165, 36, 0.22);
+}
+
+.mint {
+  color: #86efac;
+  background: linear-gradient(145deg, rgba(85, 221, 160, 0.4), rgba(30, 140, 100, 0.18));
+  border-color: rgba(85, 221, 160, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 24px rgba(85, 221, 160, 0.22);
+}
+
+[data-mantine-color-scheme='light'] .violet {
+  color: #635bff;
+  background: linear-gradient(145deg, rgba(99, 91, 255, 0.2), rgba(99, 91, 255, 0.08));
+}
+
+[data-mantine-color-scheme='light'] .blue {
+  color: #3b82f6;
+  background: linear-gradient(145deg, rgba(91, 157, 255, 0.22), rgba(91, 157, 255, 0.08));
+}
+
+[data-mantine-color-scheme='light'] .amber {
+  color: #d97706;
+  background: linear-gradient(145deg, rgba(232, 163, 23, 0.22), rgba(232, 163, 23, 0.08));
+}
+
+[data-mantine-color-scheme='light'] .mint {
+  color: #059669;
+  background: linear-gradient(145deg, rgba(47, 191, 113, 0.22), rgba(47, 191, 113, 0.08));
+}

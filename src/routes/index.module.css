@@ -1,0 +1,75 @@
+.page {
+  padding-bottom: 8px;
+  gap: 14px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.greetingRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.greeting {
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.greetingIcon {
+  color: var(--daily-warning);
+  opacity: 0.9;
+}
+
+.iconBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--daily-text-secondary);
+  background: var(--daily-glass-bg);
+  border: 1px solid var(--daily-glass-border);
+  box-shadow: var(--daily-glass-inset);
+  backdrop-filter: blur(12px);
+}
+
+.ringBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0 2px;
+}
+
+.left {
+  font-size: 1.08rem;
+  font-weight: 650;
+  color: var(--daily-text-secondary);
+  letter-spacing: -0.01em;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--daily-text-secondary);
+  min-height: 96px;
+  justify-content: center;
+}

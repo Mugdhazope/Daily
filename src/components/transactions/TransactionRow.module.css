@@ -1,0 +1,21 @@
+.row {
+  display: block;
+  width: 100%;
+  padding: 12px 2px;
+  border-radius: 14px;
+  transition: background 160ms ease;
+  text-align: left;
+  border-bottom: 1px solid var(--daily-border);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background: color-mix(in srgb, var(--daily-accent) 6%, transparent);
+}
+
+.row:active {
+  background: color-mix(in srgb, var(--daily-accent) 10%, transparent);
+}

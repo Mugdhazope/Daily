@@ -1,0 +1,35 @@
+.amountInput {
+  font-size: 1.6rem !important;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.quickGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 48em) {
+  .quickGrid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+.quickItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--daily-border);
+  background: var(--daily-surface);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.quickItemActive {
+  border-color: color-mix(in srgb, var(--daily-accent) 55%, var(--daily-border));
+  background: color-mix(in srgb, var(--daily-accent) 8%, var(--daily-surface));
+}

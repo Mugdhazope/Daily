@@ -1,0 +1,63 @@
+.wrap {
+  position: relative;
+  margin: 0 auto;
+}
+
+.halo {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(167, 139, 250, 0.18) 0%,
+    rgba(120, 184, 255, 0.06) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+  filter: blur(8px);
+}
+
+.svg {
+  display: block;
+  position: relative;
+  z-index: 1;
+  filter: var(--daily-ring-glow);
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--daily-text-secondary);
+  margin-bottom: 8px;
+}
+
+.amount {
+  font-size: clamp(2.35rem, 9vw, 2.85rem);
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--daily-text);
+  text-shadow: 0 2px 24px rgba(167, 139, 250, 0.2);
+}
+
+.of {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--daily-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
