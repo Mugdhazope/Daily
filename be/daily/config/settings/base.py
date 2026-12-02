@@ -101,7 +101,11 @@ THIRD_PARTY_APPS = [
 
 LOCAL_APPS = [
     "daily.users",
-    # Your stuff: custom apps go here
+    "daily.audit",
+    "daily.categories",
+    "daily.budgets",
+    "daily.transactions",
+    "daily.dashboard",
 ]
 # https://docs.djangoproject.com/en/dev/ref/settings/#installed-apps
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -227,9 +231,36 @@ FIXTURE_DIRS = (str(APPS_DIR / "fixtures"),)
 # https://docs.djangoproject.com/en/dev/ref/settings/#session-cookie-httponly
 SESSION_COOKIE_HTTPONLY = True
 # https://docs.djangoproject.com/en/dev/ref/settings/#csrf-cookie-httponly
+# Token is also returned by GET /api/v1/auth/csrf/ for SPA clients.
 CSRF_COOKIE_HTTPONLY = True
+# https://docs.djangoproject.com/en/dev/ref/settings/#session-cookie-samesite
+SESSION_COOKIE_SAMESITE = "Lax"
+# https://docs.djangoproject.com/en/dev/ref/settings/#csrf-cookie-samesite
+CSRF_COOKIE_SAMESITE = "Lax"
 # https://docs.djangoproject.com/en/dev/ref/settings/#x-frame-options
 X_FRAME_OPTIONS = "DENY"
+# First-party SPA origins (override via env). Required for credentialed CORS.
+CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOWED_ORIGINS = env.list(
+    "CORS_ALLOWED_ORIGINS",
+    default=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
+)
+CSRF_TRUSTED_ORIGINS = env.list(
+    "CSRF_TRUSTED_ORIGINS",
+    default=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+    ],
+)
 
 # EMAIL
 # ------------------------------------------------------------------------------
@@ -345,23 +376,66 @@ SOCIALACCOUNT_FORMS = {"signup": "daily.users.forms.UserSocialSignupForm"}
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework.authentication.SessionAuthentication",
-        "rest_framework.authentication.TokenAuthentication",
     ),
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "100/hour",
+        "user": "1000/hour",
+        "auth_login": "10/minute",
+        "auth_register": "5/minute",
+        "auth_password_reset": "5/minute",
+    },
 }
 
 # django-cors-headers - https://github.com/adamchainz/django-cors-headers#setup
 CORS_URLS_REGEX = r"^/api/.*$"
 
-# By Default swagger ui is available only to admin user(s). You can change permission classes to change that
+# By Default swagger ui is available only to admin user(s). Local settings relax this.
 # See more configuration options at https://drf-spectacular.readthedocs.io/en/latest/settings.html#settings
 SPECTACULAR_SETTINGS = {
     "TITLE": "Daily API",
-    "DESCRIPTION": "Documentation of API endpoints of Daily",
+    "DESCRIPTION": (
+        "Daily backend API uses Django **session cookies** + **CSRF** "
+        "(not Bearer/token auth).\n\n"
+        "## Swagger UI testing flow\n"
+        "1. `GET /api/v1/auth/csrf/` — copy `csrfToken` from the response body.\n"
+        "2. Click **Authorize**, paste that value into **csrfHeader** only "
+        "(do not paste anything as a session cookie).\n"
+        "3. `POST /api/v1/auth/register/` then verify email with the key from "
+        "the console email / Django logs (not the session id).\n"
+        "4. `POST /api/v1/auth/login/` — the browser stores the `sessionid` cookie "
+        "automatically for this origin.\n"
+        "5. Call authenticated endpoints. Before each unsafe request "
+        "(POST/PATCH/PUT/DELETE), refresh CSRF (`GET /csrf/`) and update "
+        "**Authorize → csrfHeader** if needed.\n"
+        "6. `POST /api/v1/auth/logout/` with the latest CSRF token.\n\n"
+        "Daily does not use token/Bearer auth for the first-party PWA."
+    ),
     "VERSION": "1.0.0",
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAdminUser"],
-    "SCHEMA_PATH_PREFIX": "/api/",
+    "SCHEMA_PATH_PREFIX": r"/api/v1/",
+    "TAGS": [
+        {"name": "Authentication", "description": "Session auth, CSRF, password and email flows"},
+        {"name": "Users", "description": "Profile and preferences"},
+        {"name": "Categories", "description": "System and user categories"},
+        {"name": "Transactions", "description": "Manual transactions, categorise, exclude"},
+        {"name": "Budgets", "description": "Monthly budgets and allocations"},
+        {
+            "name": "Dashboard",
+            "description": (
+                "Spending and budget summaries. "
+                "Allowance carryover/boost/reserved stubbed until Milestone 3."
+            ),
+        },
+    ],
+    "COMPONENT_SPLIT_REQUEST": True,
+    "ENUM_NAME_OVERRIDES": {
+        # Category.spending_group and Transaction.budget_group share BudgetGroup choices.
+        "SpendingGroupEnum": "daily.common.enums.BudgetGroup",
+    },
+    # SessionAuthentication scheme override lives in daily.users.api.spectacular
+    # (csrfHeader only — browser sends session cookie automatically after login).
 }
 # Your stuff...
 # ------------------------------------------------------------------------------

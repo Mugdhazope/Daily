@@ -7,6 +7,5 @@ class UsersConfig(AppConfig):
     verbose_name = _("Users")
 
     def ready(self):
-        """
-        Override this method in subclasses to run code when Django starts.
-        """
+        # Register OpenAPI auth scheme overrides.
+        from daily.users.api import spectacular as _spectacular  # noqa: F401

@@ -1,4 +1,3 @@
-
 from http import HTTPStatus
 
 import pytest
@@ -7,6 +6,12 @@ from django.urls import reverse
 
 def test_api_docs_accessible_by_admin(admin_client):
     url = reverse("api-docs")
+    response = admin_client.get(url)
+    assert response.status_code == HTTPStatus.OK
+
+
+def test_swagger_ui_accessible_by_admin(admin_client):
+    url = reverse("api-schema-swagger-ui")
     response = admin_client.get(url)
     assert response.status_code == HTTPStatus.OK
 
@@ -22,3 +27,8 @@ def test_api_schema_generated_successfully(admin_client):
     url = reverse("api-schema")
     response = admin_client.get(url)
     assert response.status_code == HTTPStatus.OK
+    body = response.content.decode()
+    # Document CSRF header auth for Swagger; no pasteable session cookie scheme.
+    assert "csrfHeader" in body
+    assert "cookieAuth" not in body
+    assert "\n  /api/auth-token/:" not in body

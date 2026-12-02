@@ -493,8 +493,8 @@ Update this section as work progresses.
 
 | Milestone | Status |
 |---|---|
-| 1. Authentication and user foundation | Not started |
-| 2. Financial foundation | Not started |
+| 1. Authentication and user foundation | **Complete** (2026-11-29) |
+| 2. Financial foundation | **Complete** (2026-12-01) |
 | 3. Allowance engine | Not started |
 | 4. Trip engine | Not started |
 | 5. Setu integration | Not started |
@@ -503,6 +503,29 @@ Update this section as work progresses.
 | 8. Verification and frontend integration | Not started |
 
 **Important:** Do not mark a milestone complete merely because code was generated. Its tests and acceptance criteria must pass.
+
+### Milestone 1 verification record
+
+- Django system check: passed (`python manage.py check`)
+- Migrations: `users.0002_userprofile_userpreference_securityevent` applied; `makemigrations --check` clean
+- Automated tests: **84 passed** (`docker compose run --rm django pytest`)
+- OpenAPI schema: generated; security schemes `cookieAuth` + `csrfHeader` (no Bearer JWT)
+- Swagger UI: `http://localhost:8000/api/schema/swagger-ui/` HTTP 200
+- ReDoc: `http://localhost:8000/api/schema/redoc/` HTTP 200
+- Manual curl flow verified: register → email verify → login → me → logout
+- Auth model: Django session cookies + CSRF (Argon2 hashing retained from Cookiecutter)
+- Intentional PRD deviation: User PK remains BigAutoField (Cookiecutter migration compatibility); email verified status derived from allauth `EmailAddress`
+
+### Milestone 2 verification record
+
+- Django system check: passed
+- Migrations applied: `audit.0001`, `categories.0001`+`0002` (system seed), `budgets.0001`, `transactions.0001`
+- Automated tests: **100 passed** (`docker compose run --rm django pytest`)
+- APIs: categories, transactions (CRUD/categorise/exclude + Idempotency-Key), budgets (current/create/patch), dashboard today/month
+- Money: `Decimal` with string JSON representation; amounts stored as positive magnitudes
+- OpenAPI: all M2 paths present; `csrfHeader` only (no Bearer); Swagger UI HTTP 200
+- External keys doc: [`be/docs/EXTERNAL_API_KEYS.md`](docs/EXTERNAL_API_KEYS.md) (placeholders only; no secrets integrated)
+- Intentional deviations: BigAutoField PKs; dashboard `carryover`/`boost`/`reserved` stubbed at `"0.00"` until Milestone 3; no Setu/bank sync wiring
 
 ## 10. Execution instruction
 

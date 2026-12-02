@@ -1,13 +1,11 @@
-from rest_framework import serializers
+"""Public API serializers for the users app."""
 
-from daily.users.models import User
+from daily.users.api.auth.serializers import AuthUserSerializer
+from daily.users.api.auth.serializers import UserPreferenceSerializer
+from daily.users.api.auth.serializers import UserProfileSerializer
 
-
-class UserSerializer(serializers.ModelSerializer[User]):
-    class Meta:
-        model = User
-        fields = ["name", "url"]
-
-        extra_kwargs = {
-            "url": {"view_name": "api:user-detail", "lookup_field": "pk"},
-        }
+__all__ = [
+    "AuthUserSerializer",
+    "UserPreferenceSerializer",
+    "UserProfileSerializer",
+]

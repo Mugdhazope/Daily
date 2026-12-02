@@ -3,6 +3,7 @@ With these settings, tests run faster.
 """
 
 from .base import *  # noqa: F403
+from .base import REST_FRAMEWORK as BASE_REST_FRAMEWORK
 from .base import TEMPLATES
 from .base import env
 
@@ -34,5 +35,18 @@ TEMPLATES[0]["OPTIONS"]["debug"] = True  # type: ignore[index]
 # ------------------------------------------------------------------------------
 # https://docs.djangoproject.com/en/dev/ref/settings/#media-url
 MEDIA_URL = "http://media.testserver/"
+
+# Throttling — keep enabled but high enough for normal tests; override per-test when needed.
+REST_FRAMEWORK = {
+    **BASE_REST_FRAMEWORK,
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "1000/minute",
+        "user": "1000/minute",
+        "auth_login": "1000/minute",
+        "auth_register": "1000/minute",
+        "auth_password_reset": "1000/minute",
+    },
+}
+
 # Your stuff...
 # ------------------------------------------------------------------------------

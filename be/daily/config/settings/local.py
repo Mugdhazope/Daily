@@ -66,5 +66,14 @@ INSTALLED_APPS += ["django_extensions"]
 
 # https://docs.celeryq.dev/en/stable/userguide/configuration.html#task-eager-propagates
 CELERY_TASK_EAGER_PROPAGATES = True
+
+# OpenAPI / Swagger — allow interactive auth testing in local development
+# ------------------------------------------------------------------------------
+from .base import SPECTACULAR_SETTINGS as _SPECTACULAR_SETTINGS  # noqa: E402
+
+SPECTACULAR_SETTINGS = {
+    **_SPECTACULAR_SETTINGS,
+    "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],
+}
 # Your stuff...
 # ------------------------------------------------------------------------------
